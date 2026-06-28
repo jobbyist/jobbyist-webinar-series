@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en-za">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jobbyist Webinar Series – South Africa’s Digital Labour Market</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #05060a;
+      --bg-alt: #0b0d16;
+      --accent: #00e0ff;
+      --accent-soft: rgba(0, 224, 255, 0.15);
+      --text-main: #ffffff;
+      --text-muted: #a7b0c7;
+      --border: #1b2030;
+      --danger: #ff4b81;
+      --success: #3dd68c;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top left, #15192b 0, #05060a 45%, #000000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-main {
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .event-link {
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(5, 6, 10, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .event-link span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 32px;
+    }
+
+    @media (max-width: 880px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .hero {
+      padding: 24px 24px 28px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top right, var(--accent-soft) 0, transparent 55%),
+        linear-gradient(145deg, #05060a 0, #0b0d16 40%, #05060a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background-image:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.08) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.06) 0, transparent 55%);
+      opacity: 0.35;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      opacity: 0.7;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      display: block;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(5, 6, 10, 0.9);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .pill-accent {
+      border-color: rgba(0, 224, 255, 0.4);
+      background: rgba(0, 224, 255, 0.08);
+      color: var(--accent);
+    }
+
+    .hero-host {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .host-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .host-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .host-org {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .series-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .series-tag strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .zoom-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 224, 255, 0.5);
+      background: rgba(0, 224, 255, 0.08);
+      color: var(--accent);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .content h2 {
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .content p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .content ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .content li {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .content li::before {
+      content: "•";
+      color: var(--accent);
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .resource-card {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px dashed rgba(0, 224, 255, 0.4);
+      background: rgba(0, 224, 255, 0.06);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .resource-card strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .resource-card a {
+      font-size: 13px;
+    }
+
+    /* RSVP panel */
+
+    .rsvp-panel {
+      padding: 22px 20px 24px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at top, rgba(0, 224, 255, 0.12) 0, transparent 55%),
+        linear-gradient(160deg, #05060a 0, #0b0d16 40%, #05060a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rsvp-panel::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background-image:
+        radial-gradient(circle at 0 100%, rgba(255, 255, 255, 0.06) 0, transparent 55%);
+      opacity: 0.4;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .rsvp-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .rsvp-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .rsvp-title {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .rsvp-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    input,
+    select,
+    textarea {
+      margin-top: 4px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(5, 6, 10, 0.9);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #5f667a;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(0, 224, 255, 0.7);
+      box-shadow: 0 0 0 1px rgba(0, 224, 255, 0.35);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-row > div {
+      flex: 1;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        flex-direction: column;
+      }
+    }
+
+    .helper-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .submit-row {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    button[type="submit"] {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: linear-gradient(135deg, #00e0ff 0, #3dd68c 50%, #00e0ff 100%);
+      color: #05060a;
+      box-shadow: 0 10px 30px rgba(0, 224, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button[type="submit"]:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 12px 34px rgba(0, 224, 255, 0.45);
+    }
+
+    .submit-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .submit-note strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .privacy-note {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .badge-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+    }
+
+    .badge-primary {
+      border-color: rgba(0, 224, 255, 0.5);
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand-group">
+        <div class="brand-main">Jobbyist Webinar Series</div>
+        <div class="brand-sub">
+          Hosted by Gravitas Industries · AI‑First Venture Studio · South Africa
+        </div>
+      </div>
+      <a class="event-link" href="https://webinar.jobbyist.co.za" target="_blank" rel="noopener">
+        <span>Event site</span>
+        webinar.jobbyist.co.za
+      </a>
+    </header>
+
+    <main>
+      <!-- LEFT: Hero + copy -->
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-kicker">First installment · 2‑part webinar</div>
+
+          <h1 class="hero-title">
+            <span>South Africa’s Digital Labour Market Report 2026/27</span>
+            Understanding the Digitization of the African Job Market
+          </h1>
+
+          <p class="hero-subtitle">
+            Join the first installment of Jobbyist’s Webinar Series as we unpack the
+            2026/27 Digital Labour Market Report for South Africa and key insights from
+            the Jobbyist Whitepaper, <em>“The Digitization of the African Job Market”.</em>
+          </p>
+
+          <div class="hero-meta">
+            <div class="pill pill-accent">
+              <strong>Live Online · Zoom</strong>
+            </div>
+            <div class="pill">
+              <strong>13 August 2026</strong> · 8PM SAST
+            </div>
+            <div class="pill">
+              Part 1 of 2 · Jobbyist Webinar Series
+            </div>
+          </div>
+
+          <div class="hero-host">
+            <div class="host-label">Hosted by</div>
+            <div>
+              <div class="host-name">Michael E. Chigbu</div>
+              <div class="host-org">
+                Founder, Gravitas Industries · AI‑First Venture Studio based in South Africa
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-footer">
+            <div class="series-tag">
+              <strong>Series focus:</strong> South Africa’s Digital Labour Market · African Job Market Digitization
+            </div>
+            <div class="zoom-tag">RSVP to receive your Zoom link</div>
+          </div>
+
+          <div class="content">
+            <div>
+              <h2>What you’ll explore in Part 1</h2>
+              <p>
+                This session introduces the core findings of the
+                <strong>South Africa’s Digital Labour Market Report 2026/27</strong> and
+                the Jobbyist Whitepaper, <em>“The Digitization of the African Job Market”.</em>
+                Expect a strategic overview of:
+              </p>
+              <ul>
+                <li>How digitization is reshaping job discovery and career management in South Africa.</li>
+                <li>Key trends in Africa’s emerging digital labour ecosystem.</li>
+                <li>The role of platforms like Jobbyist in connecting talent to opportunity.</li>
+                <li>What to expect in Part 2 of the webinar series.</li>
+              </ul>
+            </div>
+
+            <div class="resource-card">
+              <strong>Pre‑read & video overview</strong><br />
+              Read the full Jobbyist Whitepaper and watch the video overview:
+              <a href="https://jobbyist.co.za/whitepaper" target="_blank" rel="noopener">
+                jobbyist.co.za/whitepaper
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: RSVP form -->
+      <aside class="rsvp-panel">
+        <div class="rsvp-inner">
+          <div class="rsvp-kicker">Primary call to action</div>
+          <h2 class="rsvp-title">RSVP to receive your Zoom invitation</h2>
+          <p class="rsvp-subtitle">
+            Complete the form below to get the official Zoom link and calendar invite for
+            the live online event.
+          </p>
+
+          <!-- Replace action with your backend endpoint -->
+          <form action="#" method="post">
+            <div>
+              <label for="fullName">Full name</label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                placeholder="e.g. Thandi Mokoena"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="email">Email address (Zoom link will be sent here)</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="country">Country</label>
+                <input
+                  id="country"
+                  name="country"
+                  type="text"
+                  placeholder="e.g. South Africa"
+                />
+              </div>
+              <div>
+                <label for="role">Primary role</label>
+                <select id="role" name="role">
+                  <option value="">Select your role (optional)</option>
+                  <option value="jobseeker">Job seeker / career explorer</option>
+                  <option value="employer">Employer / recruiter</option>
+                  <option value="policy">Policy / research / academia</option>
+                  <option value="founder">Founder / startup / venture</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="interest">
+                What interests you most about the digital labour market?
+              </label>
+              <textarea
+                id="interest"
+                name="interest"
+                rows="3"
+                placeholder="Optional: share a line or two about what you’re hoping to learn."
+              ></textarea>
+              <div class="helper-text">
+                This helps us tailor future installments of the Jobbyist Webinar Series.
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit">
+                RSVP now
+                <span>· Secure my Zoom link</span>
+              </button>
+              <div class="submit-note">
+                After submitting, you’ll receive a confirmation email with the
+                <strong>Zoom invitation link</strong> and an optional calendar event.
+              </div>
+              <div class="privacy-note">
+                Your details are used only for communication about this webinar series and
+                related Jobbyist updates. You can opt out at any time.
+              </div>
+            </div>
+
+            <div class="badge-row">
+              <div class="badge badge-primary">Free online event</div>
+              <div class="badge">Limited virtual seats</div>
+              <div class="badge">Part 1 of 2</div>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>
+        © 2026 Jobbyist · Gravitas Industries · All rights reserved.
+      </div>
+      <div class="footer-links">
+        <span>Series: Jobbyist Webinar Series · 2026/27</span>
+        <a href="https://jobbyist.co.za/whitepaper" target="_blank" rel="noopener">
+          Whitepaper & video overview
+        </a>
+        <a href="https://webinar.jobbyist.co.za" target="_blank" rel="noopener">
+          Event website
+        </a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
